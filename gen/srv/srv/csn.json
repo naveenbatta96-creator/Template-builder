@@ -1,0 +1,4067 @@
+{
+  "namespace": "sap.template.builder",
+  "definitions": {
+    "sap.template.builder.Applications": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "name"
+          },
+          "Label": "Application Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Application",
+      "@UI.HeaderInfo.TypeNamePlural": "Applications",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "name"
+      },
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "name"
+          },
+          "Label": "Application Name"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Application",
+      "@Common.SemanticKey": [
+        {
+          "=": "name"
+        }
+      ],
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "name": {
+          "@Common.Label": "Application Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "type": "cds.String",
+          "length": 500
+        },
+        "templates": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.Templates",
+          "on": [
+            {
+              "ref": [
+                "templates",
+                "application"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.template.builder.Templates": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        }
+      ],
+      "@UI.SelectionFields": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "templateType"
+        },
+        {
+          "=": "application_ID"
+        },
+        {
+          "=": "isActive"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Template",
+      "@UI.HeaderInfo.TypeNamePlural": "Templates",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "templateName"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "description"
+      },
+      "@UI.HeaderFacets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Overview"
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.CollectionFacet",
+          "Label": "Template Information",
+          "Facets": [
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Target": "@UI.FieldGroup#Details",
+              "Label": "Details"
+            }
+          ]
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Field Mappings",
+          "Target": "fieldMappings/@UI.LineItem"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Version History",
+          "Target": "versions/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name"
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application"
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        },
+        {
+          "Value": {
+            "=": "modifiedAt"
+          },
+          "Label": "Last Modified"
+        }
+      ],
+      "@Common.Label": "Template",
+      "@Common.SemanticKey": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "application_ID"
+        }
+      ],
+      "@Capabilities.Insertable": true,
+      "@Capabilities.Updatable": true,
+      "@Capabilities.Deletable": true,
+      "@SearchRestrictions.Searchable": true,
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "application": {
+          "@Common.Label": "Application",
+          "@Common.Text": {
+            "=": "application.name"
+          },
+          "type": "cds.Association",
+          "target": "sap.template.builder.Applications",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "templateName": {
+          "@Common.Label": "Template Name",
+          "@Common.Placeholder": "Enter template name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "templateType": {
+          "@Common.Label": "Template Type",
+          "type": "cds.String",
+          "enum": {
+            "SingleSheet": {},
+            "MultipleSheets": {}
+          }
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "isActive": {
+          "@Common.Label": "Active",
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "template"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "versions": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.TemplateVersions",
+          "on": [
+            {
+              "ref": [
+                "versions",
+                "template"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.template.builder.FieldLevels": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "levelName"
+          },
+          "Label": "Level Name"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Field Level",
+      "@Common.Text": {
+        "=": "levelName"
+      },
+      "@Capabilities.Insertable": false,
+      "@Capabilities.Updatable": false,
+      "@Capabilities.Deletable": false,
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "levelName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "fieldLevel"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.template.builder.SAPAPIFields": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "fieldName"
+          },
+          "Label": "Field Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "fieldLabel"
+          },
+          "Label": "Field Label"
+        },
+        {
+          "Value": {
+            "=": "dataType"
+          },
+          "Label": "Data Type"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "fieldName"
+          },
+          "Label": "Field Name"
+        },
+        {
+          "Value": {
+            "=": "fieldLabel"
+          },
+          "Label": "Field Label"
+        },
+        {
+          "Value": {
+            "=": "dataType"
+          },
+          "Label": "Data Type"
+        },
+        {
+          "Value": {
+            "=": "maxLength"
+          },
+          "Label": "Max Length"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "SAP API Field",
+      "@Common.Text": {
+        "=": "fieldLabel"
+      },
+      "@Capabilities.Insertable": false,
+      "@Capabilities.Updatable": false,
+      "@Capabilities.Deletable": false,
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "fieldName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "fieldLabel": {
+          "type": "cds.String",
+          "length": 150
+        },
+        "dataType": {
+          "type": "cds.String",
+          "enum": {
+            "string": {},
+            "integer": {},
+            "decimal": {},
+            "boolean": {},
+            "date": {},
+            "timestamp": {}
+          }
+        },
+        "maxLength": {
+          "type": "cds.Integer"
+        },
+        "isRequired": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "sapApiField"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.template.builder.FieldMappings": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "fieldLevel.levelName"
+          },
+          "Label": "Level",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "sourceFieldName"
+          },
+          "Label": "Source Field",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "sourceFieldType"
+          },
+          "Label": "Source Type"
+        },
+        {
+          "Value": {
+            "=": "sapApiField.fieldName"
+          },
+          "Label": "SAP API Field",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Field Mapping",
+      "@UI.HeaderInfo.TypeNamePlural": "Field Mappings",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "sourceFieldName"
+      },
+      "@UI.Facets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Mapping Details"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Value Mappings",
+          "Target": "valueMappings/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "template.templateName"
+          },
+          "Label": "Template"
+        },
+        {
+          "Value": {
+            "=": "fieldLevel.levelName"
+          },
+          "Label": "Level"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldName"
+          },
+          "Label": "Source Field"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldType"
+          },
+          "Label": "Source Field Type"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldLength"
+          },
+          "Label": "Source Length"
+        },
+        {
+          "Value": {
+            "=": "sapApiField.fieldName"
+          },
+          "Label": "SAP API Field"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        },
+        {
+          "Value": {
+            "=": "derivationLogic"
+          },
+          "Label": "Derivation Logic"
+        },
+        {
+          "Value": {
+            "=": "notes"
+          },
+          "Label": "Notes"
+        }
+      ],
+      "@Common.Label": "Field Mapping",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "template": {
+          "type": "cds.Association",
+          "target": "sap.template.builder.Templates",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "fieldLevel": {
+          "@Common.Label": "Field Level",
+          "@Common.ValueListWithFixedValues": true,
+          "@Common.ValueList.Label": "Field Levels",
+          "@Common.ValueList.CollectionPath": "FieldLevels",
+          "@Common.ValueList.Parameters": [
+            {
+              "$Type": "Common.ValueListParameterInOut",
+              "LocalDataProperty": {
+                "=": "fieldLevel_ID"
+              },
+              "ValueListProperty": "ID"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "levelName"
+            }
+          ],
+          "type": "cds.Association",
+          "target": "sap.template.builder.FieldLevels",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sapApiField": {
+          "@Common.Label": "SAP API Field",
+          "@Common.Text": {
+            "=": "sapApiField.fieldLabel"
+          },
+          "@Common.ValueListWithFixedValues": true,
+          "@Common.ValueList.Label": "SAP API Fields",
+          "@Common.ValueList.CollectionPath": "SAPAPIFields",
+          "@Common.ValueList.Parameters": [
+            {
+              "$Type": "Common.ValueListParameterInOut",
+              "LocalDataProperty": {
+                "=": "sapApiField_ID"
+              },
+              "ValueListProperty": "ID"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "fieldName"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "fieldLabel"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "dataType"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "description"
+            }
+          ],
+          "type": "cds.Association",
+          "target": "sap.template.builder.SAPAPIFields",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sourceFieldName": {
+          "@Common.Label": "Source Field Name",
+          "@Common.Placeholder": "e.g. COMPANY_CODE",
+          "type": "cds.String",
+          "length": 100
+        },
+        "sourceFieldType": {
+          "@Common.Label": "Source Field Type",
+          "type": "cds.String",
+          "length": 50
+        },
+        "sourceFieldLength": {
+          "type": "cds.Integer"
+        },
+        "isRequired": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "derivationLogic": {
+          "@Common.Label": "Derivation Logic",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 2000
+        },
+        "notes": {
+          "@Common.Label": "Notes",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "valueMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.template.builder.ValueMappings",
+          "on": [
+            {
+              "ref": [
+                "valueMappings",
+                "fieldMapping"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.template.builder.ValueMappings": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "sourceValue"
+          },
+          "Label": "Source Value",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "targetValue"
+          },
+          "Label": "Target Value",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "sourceValue"
+          },
+          "Label": "Source Value"
+        },
+        {
+          "Value": {
+            "=": "targetValue"
+          },
+          "Label": "Target Value"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Value Mapping",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "fieldMapping": {
+          "type": "cds.Association",
+          "target": "sap.template.builder.FieldMappings",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sourceValue": {
+          "@Common.Label": "Source Value",
+          "@Common.Placeholder": "e.g. 1000",
+          "type": "cds.String",
+          "length": 200
+        },
+        "targetValue": {
+          "@Common.Label": "Target Value",
+          "@Common.Placeholder": "e.g. USC001",
+          "type": "cds.String",
+          "length": 200
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "sap.template.builder.TemplateVersions": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "versionNumber"
+          },
+          "Label": "Version",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "changeDescription"
+          },
+          "Label": "Change Description"
+        },
+        {
+          "Value": {
+            "=": "changedBy"
+          },
+          "Label": "Changed By"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Changed At"
+        }
+      ],
+      "@Common.Label": "Template Version",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "template": {
+          "type": "cds.Association",
+          "target": "sap.template.builder.Templates",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "versionNumber": {
+          "type": "cds.Integer"
+        },
+        "changedBy": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "changeDescription": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.template.builder.TemplatesSummary": {
+      "kind": "entity",
+      "@readonly": true,
+      "@odata.draft.enabled": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        }
+      ],
+      "@UI.SelectionFields": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "templateType"
+        },
+        {
+          "=": "application_ID"
+        },
+        {
+          "=": "isActive"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Template",
+      "@UI.HeaderInfo.TypeNamePlural": "Templates",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "templateName"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "description"
+      },
+      "@UI.HeaderFacets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Overview"
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.CollectionFacet",
+          "Label": "Template Information",
+          "Facets": [
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Target": "@UI.FieldGroup#Details",
+              "Label": "Details"
+            }
+          ]
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Field Mappings",
+          "Target": "fieldMappings/@UI.LineItem"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Version History",
+          "Target": "versions/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name"
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application"
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        },
+        {
+          "Value": {
+            "=": "modifiedAt"
+          },
+          "Label": "Last Modified"
+        }
+      ],
+      "@Common.Label": "Template",
+      "@Common.SemanticKey": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "application_ID"
+        }
+      ],
+      "@Capabilities.Insertable": true,
+      "@Capabilities.Updatable": true,
+      "@Capabilities.Deletable": true,
+      "@SearchRestrictions.Searchable": true,
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "sap.template.builder.Templates"
+            ]
+          },
+          "columns": [
+            {
+              "ref": [
+                "ID"
+              ]
+            },
+            {
+              "ref": [
+                "templateName"
+              ]
+            },
+            {
+              "ref": [
+                "application",
+                "name"
+              ],
+              "as": "applicationName"
+            },
+            {
+              "ref": [
+                "templateType"
+              ]
+            },
+            {
+              "ref": [
+                "isActive"
+              ]
+            },
+            {
+              "ref": [
+                "createdAt"
+              ]
+            },
+            {
+              "ref": [
+                "modifiedAt"
+              ]
+            }
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "templateName": {
+          "@Common.Label": "Template Name",
+          "@Common.Placeholder": "Enter template name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "applicationName": {
+          "@Common.Label": "Application Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "templateType": {
+          "@Common.Label": "Template Type",
+          "type": "cds.String",
+          "enum": {
+            "SingleSheet": {},
+            "MultipleSheets": {}
+          }
+        },
+        "isActive": {
+          "@Common.Label": "Active",
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        },
+        "createdAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "TemplateService": {
+      "@source": "srv/template.service.cds",
+      "kind": "service",
+      "@path": "/v1/template-builder"
+    },
+    "TemplateService.Applications": {
+      "kind": "entity",
+      "@UI.FieldGroup#GeneratedGroup.$Type": "UI.FieldGroupType",
+      "@UI.FieldGroup#GeneratedGroup.Data": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "name"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "description"
+          }
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "ID": "GeneratedFacet1",
+          "Label": "General Information",
+          "Target": "@UI.FieldGroup#GeneratedGroup"
+        }
+      ],
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "name"
+          },
+          "Label": "Application Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Application",
+      "@UI.HeaderInfo.TypeNamePlural": "Applications",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "name"
+      },
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "name"
+          },
+          "Label": "Application Name"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Application",
+      "@Common.SemanticKey": [
+        {
+          "=": "name"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.Applications"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "name": {
+          "@Common.Label": "Application Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "type": "cds.String",
+          "length": 500
+        },
+        "templates": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.Templates",
+          "on": [
+            {
+              "ref": [
+                "templates",
+                "application"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "TemplateService.Templates": {
+      "kind": "entity",
+      "@cds.redirection.target": true,
+      "@odata.draft.enabled": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        }
+      ],
+      "@UI.SelectionFields": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "templateType"
+        },
+        {
+          "=": "application_ID"
+        },
+        {
+          "=": "isActive"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Template",
+      "@UI.HeaderInfo.TypeNamePlural": "Templates",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "templateName"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "description"
+      },
+      "@UI.HeaderFacets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Overview"
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.CollectionFacet",
+          "Label": "Template Information",
+          "Facets": [
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Target": "@UI.FieldGroup#Details",
+              "Label": "Details"
+            }
+          ]
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Field Mappings",
+          "Target": "fieldMappings/@UI.LineItem"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Version History",
+          "Target": "versions/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name"
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application"
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        },
+        {
+          "Value": {
+            "=": "modifiedAt"
+          },
+          "Label": "Last Modified"
+        }
+      ],
+      "@Common.Label": "Template",
+      "@Common.SemanticKey": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "application_ID"
+        }
+      ],
+      "@Capabilities.Insertable": true,
+      "@Capabilities.Updatable": true,
+      "@Capabilities.Deletable": true,
+      "@SearchRestrictions.Searchable": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.Templates"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "application": {
+          "@Common.Label": "Application",
+          "@Common.Text": {
+            "=": "application.name"
+          },
+          "type": "cds.Association",
+          "target": "TemplateService.Applications",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "templateName": {
+          "@Common.Label": "Template Name",
+          "@Common.Placeholder": "Enter template name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "templateType": {
+          "@Common.Label": "Template Type",
+          "type": "cds.String",
+          "enum": {
+            "SingleSheet": {},
+            "MultipleSheets": {}
+          }
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "isActive": {
+          "@Common.Label": "Active",
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "template"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "versions": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.TemplateVersions",
+          "on": [
+            {
+              "ref": [
+                "versions",
+                "template"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "TemplateService.FieldMappings": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "fieldLevel.levelName"
+          },
+          "Label": "Level",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "sourceFieldName"
+          },
+          "Label": "Source Field",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "sourceFieldType"
+          },
+          "Label": "Source Type"
+        },
+        {
+          "Value": {
+            "=": "sapApiField.fieldName"
+          },
+          "Label": "SAP API Field",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Field Mapping",
+      "@UI.HeaderInfo.TypeNamePlural": "Field Mappings",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "sourceFieldName"
+      },
+      "@UI.Facets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Mapping Details"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Value Mappings",
+          "Target": "valueMappings/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "template.templateName"
+          },
+          "Label": "Template"
+        },
+        {
+          "Value": {
+            "=": "fieldLevel.levelName"
+          },
+          "Label": "Level"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldName"
+          },
+          "Label": "Source Field"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldType"
+          },
+          "Label": "Source Field Type"
+        },
+        {
+          "Value": {
+            "=": "sourceFieldLength"
+          },
+          "Label": "Source Length"
+        },
+        {
+          "Value": {
+            "=": "sapApiField.fieldName"
+          },
+          "Label": "SAP API Field"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        },
+        {
+          "Value": {
+            "=": "derivationLogic"
+          },
+          "Label": "Derivation Logic"
+        },
+        {
+          "Value": {
+            "=": "notes"
+          },
+          "Label": "Notes"
+        }
+      ],
+      "@Common.Label": "Field Mapping",
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.FieldMappings"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "template": {
+          "type": "cds.Association",
+          "target": "TemplateService.Templates",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "fieldLevel": {
+          "@Common.Label": "Field Level",
+          "@Common.ValueListWithFixedValues": true,
+          "@Common.ValueList.Label": "Field Levels",
+          "@Common.ValueList.CollectionPath": "FieldLevels",
+          "@Common.ValueList.Parameters": [
+            {
+              "$Type": "Common.ValueListParameterInOut",
+              "LocalDataProperty": {
+                "=": "fieldLevel_ID"
+              },
+              "ValueListProperty": "ID"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "levelName"
+            }
+          ],
+          "type": "cds.Association",
+          "target": "TemplateService.FieldLevels",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sapApiField": {
+          "@Common.Label": "SAP API Field",
+          "@Common.Text": {
+            "=": "sapApiField.fieldLabel"
+          },
+          "@Common.ValueListWithFixedValues": true,
+          "@Common.ValueList.Label": "SAP API Fields",
+          "@Common.ValueList.CollectionPath": "SAPAPIFields",
+          "@Common.ValueList.Parameters": [
+            {
+              "$Type": "Common.ValueListParameterInOut",
+              "LocalDataProperty": {
+                "=": "sapApiField_ID"
+              },
+              "ValueListProperty": "ID"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "fieldName"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "fieldLabel"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "dataType"
+            },
+            {
+              "$Type": "Common.ValueListParameterDisplayOnly",
+              "ValueListProperty": "description"
+            }
+          ],
+          "type": "cds.Association",
+          "target": "TemplateService.SAPAPIFields",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sourceFieldName": {
+          "@Common.Label": "Source Field Name",
+          "@Common.Placeholder": "e.g. COMPANY_CODE",
+          "type": "cds.String",
+          "length": 100
+        },
+        "sourceFieldType": {
+          "@Common.Label": "Source Field Type",
+          "type": "cds.String",
+          "length": 50
+        },
+        "sourceFieldLength": {
+          "type": "cds.Integer"
+        },
+        "isRequired": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "derivationLogic": {
+          "@Common.Label": "Derivation Logic",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 2000
+        },
+        "notes": {
+          "@Common.Label": "Notes",
+          "@UI.MultiLineText": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "valueMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.ValueMappings",
+          "on": [
+            {
+              "ref": [
+                "valueMappings",
+                "fieldMapping"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "TemplateService.ValueMappings": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "sourceValue"
+          },
+          "Label": "Source Value",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "targetValue"
+          },
+          "Label": "Target Value",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "sourceValue"
+          },
+          "Label": "Source Value"
+        },
+        {
+          "Value": {
+            "=": "targetValue"
+          },
+          "Label": "Target Value"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Value Mapping",
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.ValueMappings"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "fieldMapping": {
+          "type": "cds.Association",
+          "target": "TemplateService.FieldMappings",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sourceValue": {
+          "@Common.Label": "Source Value",
+          "@Common.Placeholder": "e.g. 1000",
+          "type": "cds.String",
+          "length": 200
+        },
+        "targetValue": {
+          "@Common.Label": "Target Value",
+          "@Common.Placeholder": "e.g. USC001",
+          "type": "cds.String",
+          "length": 200
+        },
+        "description": {
+          "@Common.Label": "Description",
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "TemplateService.FieldLevels": {
+      "kind": "entity",
+      "@readonly": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "levelName"
+          },
+          "Label": "Level Name"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "Field Level",
+      "@Common.Text": {
+        "=": "levelName"
+      },
+      "@Capabilities.Insertable": false,
+      "@Capabilities.Updatable": false,
+      "@Capabilities.Deletable": false,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.FieldLevels"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "levelName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "fieldLevel"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "TemplateService.SAPAPIFields": {
+      "kind": "entity",
+      "@readonly": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "fieldName"
+          },
+          "Label": "Field Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "fieldLabel"
+          },
+          "Label": "Field Label"
+        },
+        {
+          "Value": {
+            "=": "dataType"
+          },
+          "Label": "Data Type"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "fieldName"
+          },
+          "Label": "Field Name"
+        },
+        {
+          "Value": {
+            "=": "fieldLabel"
+          },
+          "Label": "Field Label"
+        },
+        {
+          "Value": {
+            "=": "dataType"
+          },
+          "Label": "Data Type"
+        },
+        {
+          "Value": {
+            "=": "maxLength"
+          },
+          "Label": "Max Length"
+        },
+        {
+          "Value": {
+            "=": "isRequired"
+          },
+          "Label": "Required"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        }
+      ],
+      "@Common.Label": "SAP API Field",
+      "@Common.Text": {
+        "=": "fieldLabel"
+      },
+      "@Capabilities.Insertable": false,
+      "@Capabilities.Updatable": false,
+      "@Capabilities.Deletable": false,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.SAPAPIFields"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "fieldName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "fieldLabel": {
+          "type": "cds.String",
+          "length": 150
+        },
+        "dataType": {
+          "type": "cds.String",
+          "enum": {
+            "string": {},
+            "integer": {},
+            "decimal": {},
+            "boolean": {},
+            "date": {},
+            "timestamp": {}
+          }
+        },
+        "maxLength": {
+          "type": "cds.Integer"
+        },
+        "isRequired": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "fieldMappings": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "TemplateService.FieldMappings",
+          "on": [
+            {
+              "ref": [
+                "fieldMappings",
+                "sapApiField"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "TemplateService.TemplatesSummary": {
+      "kind": "entity",
+      "@readonly": true,
+      "@cds.redirection.target": false,
+      "@odata.draft.enabled": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        }
+      ],
+      "@UI.SelectionFields": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "templateType"
+        },
+        {
+          "=": "application_ID"
+        },
+        {
+          "=": "isActive"
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Template",
+      "@UI.HeaderInfo.TypeNamePlural": "Templates",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "templateName"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "description"
+      },
+      "@UI.HeaderFacets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Target": "@UI.FieldGroup#Details",
+          "Label": "Overview"
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.CollectionFacet",
+          "Label": "Template Information",
+          "Facets": [
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Target": "@UI.FieldGroup#Details",
+              "Label": "Details"
+            }
+          ]
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Field Mappings",
+          "Target": "fieldMappings/@UI.LineItem"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Version History",
+          "Target": "versions/@UI.LineItem"
+        }
+      ],
+      "@UI.FieldGroup#Details.Data": [
+        {
+          "Value": {
+            "=": "templateName"
+          },
+          "Label": "Template Name"
+        },
+        {
+          "Value": {
+            "=": "application.name"
+          },
+          "Label": "Application"
+        },
+        {
+          "Value": {
+            "=": "templateType"
+          },
+          "Label": "Template Type"
+        },
+        {
+          "Value": {
+            "=": "isActive"
+          },
+          "Label": "Active"
+        },
+        {
+          "Value": {
+            "=": "description"
+          },
+          "Label": "Description"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Created At"
+        },
+        {
+          "Value": {
+            "=": "createdBy"
+          },
+          "Label": "Created By"
+        },
+        {
+          "Value": {
+            "=": "modifiedAt"
+          },
+          "Label": "Last Modified"
+        }
+      ],
+      "@Common.Label": "Template",
+      "@Common.SemanticKey": [
+        {
+          "=": "templateName"
+        },
+        {
+          "=": "application_ID"
+        }
+      ],
+      "@Capabilities.Insertable": true,
+      "@Capabilities.Updatable": true,
+      "@Capabilities.Deletable": true,
+      "@SearchRestrictions.Searchable": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.TemplatesSummary"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "templateName": {
+          "@Common.Label": "Template Name",
+          "@Common.Placeholder": "Enter template name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "applicationName": {
+          "@Common.Label": "Application Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "templateType": {
+          "@Common.Label": "Template Type",
+          "type": "cds.String",
+          "enum": {
+            "SingleSheet": {},
+            "MultipleSheets": {}
+          }
+        },
+        "isActive": {
+          "@Common.Label": "Active",
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        },
+        "createdAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedAt": {
+          "@UI.HiddenFilter": true,
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "TemplateService.downloadTemplate": {
+      "kind": "function",
+      "params": {
+        "templateId": {
+          "type": "cds.UUID"
+        }
+      },
+      "returns": {
+        "elements": {
+          "success": {
+            "type": "cds.Boolean"
+          },
+          "data": {
+            "type": "cds.LargeString"
+          },
+          "filename": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "TemplateService.exportTemplateCSV": {
+      "kind": "function",
+      "params": {
+        "templateId": {
+          "type": "cds.UUID"
+        }
+      },
+      "returns": {
+        "elements": {
+          "success": {
+            "type": "cds.Boolean"
+          },
+          "data": {
+            "type": "cds.LargeString"
+          },
+          "filename": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "Language": {
+      "kind": "type",
+      "@title": "{i18n>Language}",
+      "@description": "{i18n>LanguageCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Languages",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "kind": "type",
+      "@title": "{i18n>Currency}",
+      "@description": "{i18n>CurrencyCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Currencies",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Country": {
+      "kind": "type",
+      "@title": "{i18n>Country}",
+      "@description": "{i18n>CountryCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Countries",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Timezone": {
+      "kind": "type",
+      "type": "cds.Association",
+      "target": "sap.common.Timezones",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "sap.common": {
+      "kind": "context"
+    },
+    "sap.common.Locale": {
+      "kind": "type",
+      "@title": "{i18n>LanguageCode}",
+      "type": "cds.String",
+      "length": 14
+    },
+    "sap.common.Languages": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Countries": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Currencies": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Timezones": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.CodeList": {
+      "kind": "aspect",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.TextsAspect": {
+      "kind": "aspect",
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.FlowHistory": {
+      "kind": "aspect",
+      "@cds.persistence.skip": "if-unused",
+      "elements": {
+        "transitions_": {
+          "@odata.draft.enabled": false,
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "targetAspect": {
+            "elements": {
+              "timestamp": {
+                "@cds.on.insert": {
+                  "=": "$now"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedAt}",
+                "@readonly": true,
+                "key": true,
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdAt"
+                  ]
+                }
+              },
+              "user": {
+                "@cds.on.insert": {
+                  "=": "$user"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedBy}",
+                "@readonly": true,
+                "@description": "{i18n>UserID.Description}",
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdBy"
+                  ]
+                },
+                "length": 255
+              },
+              "status": {
+                "type": "cds.String"
+              },
+              "comment": {
+                "type": "cds.String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        }
+      }
+    },
+    "temporal": {
+      "kind": "aspect",
+      "elements": {
+        "validFrom": {
+          "@cds.valid.from": true,
+          "type": "cds.Timestamp"
+        },
+        "validTo": {
+          "@cds.valid.to": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "User": {
+      "kind": "type",
+      "@title": "{i18n>UserID}",
+      "@description": "{i18n>UserID.Description}",
+      "type": "cds.String",
+      "length": 255
+    },
+    "TemplateService.TemplateVersions": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "@UI.LineItem": [
+        {
+          "Value": {
+            "=": "versionNumber"
+          },
+          "Label": "Version",
+          "Importance": {
+            "#": "High"
+          }
+        },
+        {
+          "Value": {
+            "=": "changeDescription"
+          },
+          "Label": "Change Description"
+        },
+        {
+          "Value": {
+            "=": "changedBy"
+          },
+          "Label": "Changed By"
+        },
+        {
+          "Value": {
+            "=": "createdAt"
+          },
+          "Label": "Changed At"
+        }
+      ],
+      "@Common.Label": "Template Version",
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.template.builder.TemplateVersions"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "template": {
+          "type": "cds.Association",
+          "target": "TemplateService.Templates",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "versionNumber": {
+          "type": "cds.Integer"
+        },
+        "changedBy": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "changeDescription": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.Languages.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.Countries.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Currencies.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Timezones.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.2",
+    "compilerVersion": "6.9.2",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}
